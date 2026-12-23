@@ -1,0 +1,273 @@
+{
+  "data": "fully synthetic; no real keystrokes, credentials or payloads",
+  "split": "disjoint typist/device ids per split; randomised_mimicry attack family is test-only (unseen)",
+  "counts": {
+    "train": {
+      "sessions": 760,
+      "attack_sessions": 360,
+      "benign_sessions": 400
+    },
+    "val": {
+      "sessions": 240,
+      "attack_sessions": 120,
+      "benign_sessions": 120
+    },
+    "test": {
+      "sessions": 480,
+      "attack_sessions": 260,
+      "benign_sessions": 220
+    }
+  },
+  "window": {
+    "size_keys": 24,
+    "train_stride": 12,
+    "train_windows": 4870,
+    "val_windows": 1516,
+    "test_windows": 3117,
+    "n_features": 36,
+    "feature_names": [
+      "log_len",
+      "log_iki_mean",
+      "log_iki_median",
+      "iki_cv",
+      "log_iki_p10",
+      "log_iki_p90",
+      "iki_p90_p10_ratio",
+      "frac_iki_lt20",
+      "frac_iki_lt50",
+      "frac_iki_gt300",
+      "frac_iki_gt800",
+      "pause_rate",
+      "log_max_iki",
+      "log_hold_mean",
+      "hold_cv",
+      "frac_hold_lt15",
+      "hold_iki_ratio",
+      "iki_hold_corr",
+      "iki_lag1_autocorr",
+      "backspace_rate",
+      "space_rate",
+      "digit_rate",
+      "upper_rate",
+      "enter_rate",
+      "unique_char_ratio",
+      "char_entropy",
+      "digraph_entropy",
+      "digraph_repeat_rate",
+      "max_fast_run_frac",
+      "chars_per_sec_log",
+      "digraph_cost_corr",
+      "after_space_iki_ratio",
+      "repeat_key_iki_ratio",
+      "iki_skew_log",
+      "segment_cv",
+      "correction_pattern_rate"
+    ]
+  },
+  "model": "NumPy MLP 64-32 ReLU, Adam, class-weighted BCE, dropout 0.10",
+  "train_history": [
+    {
+      "epoch": 0,
+      "train_bce": 0.0008842314143298457
+    },
+    {
+      "epoch": 20,
+      "train_bce": 2.3975111995610384e-05
+    },
+    {
+      "epoch": 40,
+      "train_bce": 3.287009573036623e-05
+    },
+    {
+      "epoch": 60,
+      "train_bce": 1.8410570605319178e-05
+    },
+    {
+      "epoch": 80,
+      "train_bce": 2.2116275822669063e-05
+    },
+    {
+      "epoch": 100,
+      "train_bce": 2.539438696650789e-05
+    },
+    {
+      "epoch": 120,
+      "train_bce": 2.9939978502745857e-06
+    },
+    {
+      "epoch": 139,
+      "train_bce": 2.2371877684614223e-05
+    }
+  ],
+  "window_level_test": {
+    "precision": 0.9925,
+    "recall": 0.8123,
+    "f1": 0.8934,
+    "accuracy": 0.8787,
+    "fpr": 0.0103,
+    "tp": 1584,
+    "fp": 12,
+    "tn": 1155,
+    "fn": 366,
+    "pr_auc": 0.9933,
+    "roc_auc": 0.9886,
+    "recall_at_fpr_1pct": 0.8108,
+    "recall_at_fpr_5pct": 0.9349,
+    "threshold_from_val": 0.0014,
+    "threshold_rule": "max val recall s.t. val FPR <= 1%",
+    "n_windows": 3117
+  },
+  "session_level_test_streaming": {
+    "precision": 0.9842,
+    "recall": 0.9577,
+    "f1": 0.9708,
+    "accuracy": 0.9688,
+    "fpr": 0.0182,
+    "tp": 249,
+    "fp": 4,
+    "tn": 216,
+    "fn": 11,
+    "pr_auc_max_window": 0.9966,
+    "roc_auc_max_window": 0.9962,
+    "recall_at_fpr_1pct_max_window": 0.85,
+    "n_sessions": 480,
+    "median_detection_latency_keys": 30.0,
+    "mean_detection_latency_keys": 36.6787,
+    "p90_detection_latency_keys": 60.0
+  },
+  "per_family_session_alarm_rate": {
+    "accessibility_switch": {
+      "n_sessions": 25,
+      "alarm_rate": 0.0,
+      "label": 0
+    },
+    "barcode_scanner": {
+      "n_sessions": 25,
+      "alarm_rate": 0.0,
+      "label": 0
+    },
+    "fast_gamer": {
+      "n_sessions": 25,
+      "alarm_rate": 0.0,
+      "label": 0
+    },
+    "fixed_delay": {
+      "n_sessions": 60,
+      "alarm_rate": 1.0,
+      "label": 1
+    },
+    "human_typist": {
+      "n_sessions": 120,
+      "alarm_rate": 0.025,
+      "label": 0
+    },
+    "password_manager": {
+      "n_sessions": 25,
+      "alarm_rate": 0.04,
+      "label": 0
+    },
+    "paste_burst": {
+      "n_sessions": 60,
+      "alarm_rate": 1.0,
+      "label": 1
+    },
+    "randomised_mimicry": {
+      "n_sessions": 80,
+      "alarm_rate": 0.8625,
+      "label": 1
+    },
+    "slow_drip": {
+      "n_sessions": 60,
+      "alarm_rate": 1.0,
+      "label": 1
+    }
+  },
+  "latency_by_attack_family": {
+    "fixed_delay": {
+      "detection_rate": 1.0,
+      "n": 60,
+      "median_latency_keys": 30.0,
+      "mean_latency_keys": 30.0
+    },
+    "randomised_mimicry": {
+      "detection_rate": 0.8625,
+      "n": 80,
+      "median_latency_keys": 48.0,
+      "mean_latency_keys": 54.1
+    },
+    "slow_drip": {
+      "detection_rate": 1.0,
+      "n": 60,
+      "median_latency_keys": 30.0,
+      "mean_latency_keys": 30.0
+    },
+    "paste_burst": {
+      "detection_rate": 1.0,
+      "n": 60,
+      "median_latency_keys": 30.0,
+      "mean_latency_keys": 30.0
+    }
+  },
+  "baseline_fixed_iki_rule": {
+    "precision": 0.7059,
+    "recall": 0.4615,
+    "f1": 0.5581,
+    "accuracy": 0.6042,
+    "fpr": 0.2273,
+    "tp": 120,
+    "fp": 50,
+    "tn": 170,
+    "fn": 140,
+    "rule": "median inter-key interval < 50 ms",
+    "pr_auc": 0.6916,
+    "roc_auc": 0.5905,
+    "recall_at_fpr_1pct": 0.2308,
+    "per_family_alarm_rate": {
+      "accessibility_switch": {
+        "n_sessions": 25,
+        "alarm_rate": 0.0,
+        "label": 0
+      },
+      "barcode_scanner": {
+        "n_sessions": 25,
+        "alarm_rate": 1.0,
+        "label": 0
+      },
+      "fast_gamer": {
+        "n_sessions": 25,
+        "alarm_rate": 0.0,
+        "label": 0
+      },
+      "fixed_delay": {
+        "n_sessions": 60,
+        "alarm_rate": 1.0,
+        "label": 1
+      },
+      "human_typist": {
+        "n_sessions": 120,
+        "alarm_rate": 0.0,
+        "label": 0
+      },
+      "password_manager": {
+        "n_sessions": 25,
+        "alarm_rate": 1.0,
+        "label": 0
+      },
+      "paste_burst": {
+        "n_sessions": 60,
+        "alarm_rate": 1.0,
+        "label": 1
+      },
+      "randomised_mimicry": {
+        "n_sessions": 80,
+        "alarm_rate": 0.0,
+        "label": 1
+      },
+      "slow_drip": {
+        "n_sessions": 60,
+        "alarm_rate": 0.0,
+        "label": 1
+      }
+    }
+  }
+}
